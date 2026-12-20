@@ -604,6 +604,15 @@ export const Sites: Record<string, DefaultSiteConfiguration> = {
     zoomAdjustment: +1,
   },
 
+  osmdiffs: { // places from AllThePlaces missing or out of date in OSM; the position is in the path, also after a view such as /spiders/…
+    link: "osmdiffs.brawer.ch",
+    category: "quality",
+    paramOpts: [
+      { ordered: "/{zoom}/{lat}/{lon}" },
+    ],
+    zoomAdjustment: +1,
+  },
+
   spyglass: { // inspects OSM data (tags, geometry, history) from a live database
     link: "spyglass.jochentopf.com",
     category: "quality",
