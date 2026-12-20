@@ -653,5 +653,11 @@
     },
     "config_categories_hint": {
         "message": "As categorias desmarcadas ficam escondidas no menu. Os links delas mantêm suas configurações."
+    },
+    "site_osmdiffs": {
+        "message": "OSMDiffs"
+    },
+    "description_osmdiffs": {
+        "message": "Lojas e lugares de sites oficiais que faltam ou estão desatualizados no OSM"
     }
 }

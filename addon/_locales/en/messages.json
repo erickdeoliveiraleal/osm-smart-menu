@@ -751,5 +751,11 @@
     },
     "config_categories_hint": {
         "message": "Unchecked categories are hidden from the menu. Their links keep their settings."
+    },
+    "site_osmdiffs": {
+        "message": "OSMDiffs"
+    },
+    "description_osmdiffs": {
+        "message": "Shops and places from official websites missing or out of date in OSM"
     }
 }
