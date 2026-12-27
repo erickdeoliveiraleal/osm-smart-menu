@@ -757,5 +757,11 @@
     },
     "description_osmdiffs": {
         "message": "Shops and places from official websites missing or out of date in OSM"
+    },
+    "site_adressefr": {
+        "message": "Base Adresse Nationale"
+    },
+    "description_adressefr": {
+        "message": "Official addresses in France"
     }
 }
