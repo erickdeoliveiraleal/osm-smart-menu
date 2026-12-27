@@ -652,6 +652,16 @@ export const Sites: Record<string, DefaultSiteConfiguration> = {
     ],
   },
 
+  adressefr: { // French national address database (Base Adresse Nationale)
+    link: "adresse.data.gouv.fr",
+    category: "thematic",
+    paramOpts: [
+      { ordered: "/carte-base-adresse-nationale#{lat}_{lon}_{zoom}" },
+      { ordered: "#{lat}_{lon}_{zoom}" }, // input-only, e.g. after ?id= when an address is selected
+    ],
+    zoomAdjustment: +1,
+  },
+
   openrouteservice: {
     link: "maps.openrouteservice.org",
     category: "general",

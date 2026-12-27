@@ -659,5 +659,11 @@
     },
     "description_osmdiffs": {
         "message": "Lojas e lugares de sites oficiais que faltam ou estão desatualizados no OSM"
+    },
+    "site_adressefr": {
+        "message": "Base Adresse Nationale"
+    },
+    "description_adressefr": {
+        "message": "Endereços oficiais da França"
     }
 }
