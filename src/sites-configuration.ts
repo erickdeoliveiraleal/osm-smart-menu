@@ -741,11 +741,10 @@ export const Sites: Record<string, DefaultSiteConfiguration> = {
       { ordered: "/livemap/directions?latlng={lat}%2C{lon}" },
       { ordered: "/en/livemap/directions?latlng={lat}%2C{lon}" },
       { ordered: "latlng={lat}%2C{lon}" }, // input-only
-      { ordered: "/editor", unordered: { lat: "lat", lon: "lon", zoom: "zoom" } },
+      { ordered: "/editor", unordered: { lat: "lat", lon: "lon", zoom: "zoomLevel" } }, // links with the old `zoom` parameter still open, but the permalink has `zoomLevel`
     ],
-    zoomAdjustment: +12,
     extractors: {
-      getPermalink: getPermalinkBySelector("a.permalink"), // works in "editor" page i.e. https://www.waze.com/editor?env=row&lon=-49.24037&lat=-16.68915&s=70749461&zoom=
+      getPermalink: getPermalinkBySelector("a.permalink"), // works in "editor" page i.e. https://www.waze.com/pt-BR/editor/?env=row&lon=-38.33493&lat=-7.02358&s=4703440141899930740588412&zoomLevel=17&marker=true
       getAttributesFromPage: (window: Window): Partial<Record<OsmAttribute, string>> => {
         const latLngElement = window.document.querySelector('.wm-attribution-control__latlng');
         if (latLngElement) {
@@ -756,7 +755,7 @@ export const Sites: Record<string, DefaultSiteConfiguration> = {
             if (lat && lon) return {
               lat,
               lon,
-              zoom: '3', // zoom level when reloading page (approximately), minus `zoomAdjustment` attribute
+              zoom: '15', // zoom level when reloading page (approximately)
             };
           }
         };

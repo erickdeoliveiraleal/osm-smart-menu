@@ -321,6 +321,19 @@ describe(getRelevantSites.name, () => {
         .toEqual({ zoom: '15', lat: '-15.7939', lon: '-47.8828' });
     });
   });
+  describe('Waze editor', () => {
+    const waze: SiteConfiguration = { id: 'waze', isEnabled: true, defaultConfiguration: Sites['waze'] };
+    const url = 'https://www.waze.com/pt-BR/editor/?env=row&lat=-7.02358&lon=-38.33493&marker=true&zoomLevel=17&segments=464712570&tab=feature_editor';
+    const permalink = 'https://www.waze.com/pt-BR/editor/?env=row&lon=-38.33493&lat=-7.02358&s=4703440141899930740588412&zoomLevel=17&marker=true&segments=464712570';
+    const expected = { zoom: '17', lat: '-7.02358', lon: '-38.33493' };
+    test('reads the position from the page URL', () => {
+      expect(pickWinningCandidate([waze], [{ siteId: 'waze' }], url)!.attributes).toEqual(expected);
+    });
+    test('reads the position from the permalink when the page URL is in the old format', () => {
+      const oldUrl = 'https://www.waze.com/pt-BR/editor/?env=row&lat=-7.02358&lon=-38.33493&zoom=5';
+      expect(pickWinningCandidate([waze], [{ siteId: 'waze', permalink }], oldUrl)!.attributes).toEqual(expected);
+    });
+  });
   test('user name with spaces is not encoded twice from osm.org to osmcha', () => {
     const osm: SiteConfiguration = { id: 'openstreetmap', isEnabled: true, defaultConfiguration: Sites['openstreetmap'] };
     const osmcha: SiteConfiguration = { id: 'osmcha', isEnabled: true, defaultConfiguration: Sites['osmcha'] };
